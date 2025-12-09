@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Project Predictor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-gray-900 text-white flex flex-col h-screen antialiased">
+
+    <!-- Header -->
+    <header class="flex items-center justify-center p-4 bg-gray-800 text-lg font-semibold shadow-xl border-b border-gray-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        AI Project Cost & Timeline Predictor
+    </header>
+
+    <!-- Chat Container -->
+    <main id="chat-container" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Initial Welcome Message -->
+        <div class="flex justify-start">
+            <div class="bg-gray-800 border border-gray-700 text-gray-200 p-3 rounded-2xl rounded-tl-none max-w-2xl shadow-md">
+                <p class="font-bold text-blue-400 mb-1">AI Assistant</p>
+                <div class="markdown-content">
+                    Hello! I'm here to help you estimate the cost and timeline for your next software project.<br><br>
+                    Please describe your project naturally. I may ask a few clarifying questions if needed.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Input Area -->
+    <div class="p-4 bg-gray-800 border-t border-gray-700">
+        <div class="flex items-center max-w-4xl mx-auto">
+            <input id="user-input" 
+                   type="text" 
+                   placeholder="Describe your project here..." 
+                   class="flex-1 p-3 rounded-xl bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400 transition duration-150 ease-in-out">
+            <button id="send-btn" 
+                    class="ml-3 px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-semibold transition duration-150 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
+                Send
+            </button>
+        </div>
+    </div>
+
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
